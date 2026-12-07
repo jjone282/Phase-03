@@ -1,0 +1,8 @@
+# chronic disease CSV (over GitHub's 100 MB limit)
+database/chronic_disease_csv.csv
+# Python virtual environment
+venv/
+# Python cache files
+__pycache__/
+# Mac system files
+.DS_Store

@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS user;
+DROP TABLE IF EXISTS state;
+DROP TABLE IF EXISTS chronicdisease;
+DROP TABLE IF EXISTS airquality;

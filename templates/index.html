@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health App Home Page</title>
+    <style>
+        top_label {display: block; font-family: "Courier"; font-weight: bold; margin-bottom: 8px;}
+        bottom_label {display: block; font-family: "Courier"; font-weight: 400; margin-bottom: 8px; color: #a0a0a0;}
+        .container {display: flex; gap: 20px;}
+        .box{border: 2px solid #69349d; padding: 16px; width: 500px;}
+        .box title_label {display: block; font-family: "Courier"; font-weight: bold; margin-bottom: 8px;}
+        .box text_label {display: block; font-family: "Courier"; font-weight: 400; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word;}
+        .box input, .box select {width: 100%; padding: 8px; box-sizing: border-box; background-color: lightgrey;}
+        .error {color: #b00020;}
+    </style>
+</head>
+<body>
+    <top_label>Welcome to Health App Home Page</top_label>
+    <div class="container">
+        <!-- Box 1: sign in -->
+        <div class="box">
+            <title_label>Sign in!</title_label>
+            <input type="email" id="si_email" name="textbox_signin_email" placeholder="email">
+            <input type="password" id="si_password" name="textbox_signin_password" placeholder="password">
+            <button id="signin_button">Sign In</button>
+            <text_label id="si_message" class="error"></text_label>
+        </div>
+
+        <!-- Box 2: sign up -->
+        <div class="box">
+            <title_label>Sign up!</title_label>
+            <text_label>Create an account below:</text_label>
+            <input type="text" id="su_username" name="textbox_signup_username" placeholder="username">
+            <input type="password" id="su_password" name="textbox_signup_password" placeholder="password">
+            <input type="email" id="su_email" name="textbox_signup_email" placeholder="email"> 
+            <select id="su_state" name="select_signup_state">
+                <option value="">Select your home state</option>
+                {% for state in states %}
+                <option value="{{ state.s_abbrev }}">{{ state.s_name }}</option>
+                {% endfor %}
+            </select>
+            <button id="sup_button">Create new Account</button>  
+            <text_label id="su_message" class="error"></text_label>         
+        </div>
+    </div>
+    <bottom_label>CSE 412 - Group 30: Lily Sherman, Khushi Gangaiah, Jaclyn Jones, Vaishnavi Kizhakku Veettil</bottom_label>
+    <script src="{{ url_for('static', filename='account.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health App Account Page</title>
+    <style>
+        top_label {display: block; font-family: "Courier"; font-weight: bold; margin-bottom: 8px;}
+        bottom_label {display: block; font-family: "Courier"; font-weight: 400; margin-bottom: 8px; color: #a0a0a0;}
+        .container {display: flex; gap: 20px;}
+        .box{border: 2px solid #69349d; padding: 16px; width: 500px;}
+        .box title_label {display: block; font-family: "Courier"; font-weight: bold; margin-bottom: 8px;}
+        .box text_label {display: block; font-family: "Courier"; font-weight: 400; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word;}
+        .box input, .box select {width: 100%; padding: 8px; box-sizing: border-box; background-color: lightgrey;}
+        .error {color: #b00020;}
+        nav {font-family: "Courier"; margin-bottom: 12px;}
+    </style>
+</head>
+<body>
+    <top_label>Welcome to Health App Account Page</top_label>
+    <nav><a href="/health_info">Search Health Data</a></nav>
+    <div class="container">
+        <!-- Box 1: account info + change home state -->
+        <div class="box">
+            <title_label>My Account</title_label>
+            <text_label>Username: {{ user.u_username }}</text_label>
+            <text_label>Email: {{ user.u_email }}</text_label>
+            <text_label id="acct_current_state">Home state: {{ user.s_name }}</text_label>
+            <hr>
+            <title_label>Change home state:</title_label>
+            <select id="acct_state" name="select_account_state">
+                <option value="">Select a new state</option>
+                {% for state in states %}
+                <option value="{{ state.s_abbrev }}">{{ state.s_name }}</option>
+                {% endfor %}
+            </select>
+            <button id="update_button">Update State</button>
+            <text_label id="update_message" class="error"></text_label>
+        </div>
+
+        <!-- Box 2: log out + delete account -->
+        <div class="box">
+            <title_label>Account Options</title_label>
+            <button id="logout_button">Log Out</button>
+            <br/><br/><hr>
+            <title_label>Delete account:</title_label>
+            <text_label>This permanently deletes your account.</text_label>
+            <button id="delete_button">Delete Account</button>
+            <text_label id="delete_message" class="error"></text_label>
+        </div>
+    </div>
+    <bottom_label>CSE 412 - Group 30: Lily Sherman, Khushi Gangaiah, Jaclyn Jones, Vaishnavi Kizhakku Veettil</bottom_label>
+
+    <script src="{{ url_for('static', filename='account.js') }}"></script>
+</body>
+</html>

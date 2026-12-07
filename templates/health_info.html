@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health App Info Page</title>
+    <style>
+        top_label {display: block; font-family: "Courier"; font-weight: bold; margin-bottom: 8px;}
+        bottom_label {display: block; font-family: "Courier"; font-weight: 400; margin-bottom: 8px; color: #a0a0a0;}
+        .container {display: flex; gap: 20px;}
+        .box{border: 2px solid #69349d; padding: 16px; width: 500px;}
+        .box title_label {display: block; font-family: "Courier"; font-weight: bold; margin-bottom: 8px;}
+        .box text_label {display: block; font-family: "Courier"; font-weight: 400; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word;}
+        .box input {width: 100%; padding: 8px; box-sizing: border-box; background-color: lightgrey;}
+        .error {color: #b00020;}
+        nav {font-family: "Courier"; margin-bottom: 12px;}
+    </style>
+</head>
+<body>
+    <top_label>Welcome to Health App Info Page</top_label>
+    <nav><a href="/account">My Account</a></nav>
+    <div class="container">
+        <!-- Box 1: Air Quality -->
+        <div class="box">
+            <title_label>Search for Air Quality by:</title_label>
+            <input type="text" id="aq_state" name="textbox_aq_state" placeholder="Enter state abbreviation"><button id="aq_button_state">Go</button>
+            <input type="text" id="aq_year" name="textbox_aq_year" value="2026" readonly><button id="aq_button_year">Go</button>
+            <br/><br/><button id="aq_button_all">Search for Both</button><br/><hr>
+            <text_label id="aq_result">*Top 5 Results*</text_label>
+        </div>
+
+        <!-- Box 2: Chronic Disease -->
+        <div class="box">
+            <title_label>Search for Chronic Disease by:</title_label>
+            <input type="text" id="cd_state" name="textbox_cd_state" placeholder="Enter state abbreviation"><button id="cd_button_state">Go</button>
+            <input type="text" id="cd_startyear" name="textbox_cd_startyear" placeholder="Enter start year">
+            <input type="text" id="cd_endyear" name="textbox_cd_endyear" placeholder="Enter end year"><button id="cd_button_year">Go</button>
+            <input type="text" id="cd_topic" name="textbox_cd_topic" placeholder="Enter topic (Ex: Asthma)"><button id="cd_button_topic">Go</button>
+            <br/><br/><button id="cd_button_all">Search for All</button><br/><hr>
+            <text_label id="cd_result">*Top 5 Results*</text_label>
+        </div>
+    </div>
+    <bottom_label>CSE 412 - Group 30: Lily Sherman, Khushi Gangaiah, Jaclyn Jones, Vaishnavi Kizhakku Veettil</bottom_label>
+    <script src="{{ url_for('static', filename='search.js') }}"></script>
+</body>
+</html>
